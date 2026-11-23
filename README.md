@@ -13,3 +13,15 @@ monitoring frontend including a chonky microcontroller that runs `ashen-firmware
 > [!IMPORTANT]
 > This hardware is work in progress. As of late November, boards are on the way, and firmware does not exist yet.
 
+License
+-------
+
+© 2026 Dr.-Ing. Jan Sebastian 'jaseg' Götte
+
+This project is licensed [CERN-OHL-S v2`](https://ohwr.org/cern_ohl_s_v2.txt).
+
+LLM/AI Policy
+-------------
+
+LLMs use is only accepted in this project for research, formatting or review tasks. See
+[`llm-policy.md`](./llm-policy.md) for details.
