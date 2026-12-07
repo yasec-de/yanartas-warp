@@ -86,6 +86,50 @@ component of a fast sampling stage.
 
 ### Putting it All Together
 
+For this TDR prototype, we use a Gowin `GW1NZ` FPGA. This is a relatively cheap (~6 USD in single quantities on LCSC at
+the time of writing) small FPGA (starting at ~1k LUTs) that in contrast with other low-end FPGAs has an analog output
+delay primitive on its IOs that allows you to adjust the position of output edges in a few dozen picosecond increments.
+Note that while the FPGA can adjust edge position precisely, that adjustment is static, i.e. it affects all edges,
+leading and trailing until re-adjusted. Also, the *width* of pulses the FPGA can generate is still limited to somewhere
+in the order of a nanosecond.
+
+The PCB feeds the outputs of this FPGA into a HDMI/DisplayPort redriver IC that is used to speed up the pulses' edges.
+For evaluation, I prepared two copies of the board, one with this redriver as in the design files, and one with this
+redriver removed and replaced by a few jumper links to evaluate the speed-up provded by the redriver.
+
+Following the redriver is a passive splitter and a pair of sampling gates built using pairs of
+[`BAT15-04W`](https://www.infineon.com/assets/row/public/documents/24/49/infineon-bat15-04w-ds-en.pdf) dual RF schottky
+diodes. In the layout, care has been taken to keep all differential signals including the sampling gate strobe signal
+routed with equal lengths on both ends to minimize skew.
+
+The long pulses that come out of the FPGA are suitable as TDR stimulus pulses right away. Meanwhile, the schottky diode
+sampling gate requires a short impulse as its strobe, not a long pulse. To make short impulses out of the long pulses
+that the FPGA generates, we use a clip line. A clip line is just a transmission line stub with a known length that is
+terminated in a short. When the leading edge of the long pulse arrives at the clip line, it starts traversing it to the
+end. At the end, it gets reflected by the short in opposite polarity, and the inverted reflection traverses the
+transmission line back to the start. After arriving back at the start, the inverted reflection combines with the
+original long pulse at an offset of one transmission line round trip time, cancelling it out. The result is that the
+clip line shortens the long pulse to a short pulse whose length is twice the propagation delay inside the clip line's
+transmission line.
+
+While in theory a clip line is terminated by a short, in practice things are slightly more complicated. First, you can't
+just short the two lines of a diffpair in a circuit like ours since they may be sitting at different DC bias voltage
+levels. To mitigate that, we short the transmission line using two capacitors: A tiny 0402 one that covers higher
+frequencies in front of a larger 0603 one that covers lower frequencies. We also use the clip line's far-end termination
+to feed the sampling gates' diode bridges' bias voltages that come from two DAC outputs of the on-boardj STM32
+microcontroller through a pair of high-value resistors. Finally, to make sure there is a path to ground from both ends
+of the diff pair in case the input signal has some skew (i.e. a common-mode component in addition to its
+differential-mode components) to it, we need two more caps, one from each side of the diff pair to ground.
+
+#### Signal level control
+
+We control the overall amplitude of the stimulus and strobe signals in two stages. First, we have all of them connect to
+a single IO bank of the FPGA, which is connected to a lower-voltage VDD. We found 1.8V is a good setting. Second, we
+attenuate the FPGA's output using resistors. In the redriver-fitted board, we simply use serires resistors that combine
+to essentially form a voltage divider with the redriver's 100 ohm differential input impedance. In the redriverless
+board, we insteda fitted an additional shunt resistor across the differential pair where it enters the splitter's DC
+decoupling capacitors. Levels can be adjusted by choosing these resistor values.
+
 #### Signal switching options
 
 In the design, we support two 30-pin mesh connectors conforming to the [Yanartas mesh connector
