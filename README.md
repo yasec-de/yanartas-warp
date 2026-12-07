@@ -58,12 +58,31 @@ a metal enclosure. Part is peeled up using tweezers. Structure size looks rather
 
 ### Time-Domain Reflectometry
 
-Time-Domain Reflectometry is like some sort of echolocation or radar for locating faults inside a cable, or other
-channel. 
+Time-Domain Reflectometry (TDR) is like some sort of echolocation or radar for locating faults inside a cable, or other
+channel. It works by sending a fast pulse into one end of the cable, and then listening for reflections of that pulse
+coming back out the same end. Along the channel, any steps in impedance such as partal breaks or shorts will reflect
+part of the incident pulse. Since the pulse takes some time to traverse the channel, and the reflections take some time
+to traverse back to the input, at the input the reflections end up forming a profile of the channel's impedance across
+time and distance.
+
+The main challenge with TDR is that any imperfections in the stimulus pulse will smear out the response a reflection
+creates at the input. This means that to precisely image the true impedance profile of the channel, you need a very
+clean, precise edge with a fast rise time.
 
 ### Equivalent-Time Sampling
 
+While you could directly digitize the signal coming out of the channel in a TDR setup, doing so would be quite
+cumbersome since in time, this signal is shaped by the speed of light in the channel, so channels in the centimeter to
+meter range usually produce responses that are only a few nanoseconds in length. A more practical approach is to use
+equivalent-time sampling, where for each stimulus pulse sent into the channel instead of recording the entire response
+in real time, you record only a single instant of the response, and sweep when you pick that instant from one stimulus
+pulse to the next. By later on re-assembling these instantaneous samples into a waveform, you get a view of the fast,
+high-frequency channel TDR response while taking individual samples at a much slower rate.
 
+TDR is particularly well-suited to equivalent time sampling for two reasons. One is that in TDR, you naturally have
+precise control over the timing of both stimulus and sampling, so it's easy to pick when to sample the response. The
+other reason is that in TDR for the stimulus you need a fast edge generator anyway, and a fast edge generator is a key
+component of a fast sampling stage.
 
 ### Putting it All Together
 
