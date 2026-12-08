@@ -183,9 +183,40 @@ despite the high bandwidth of these probes, at the speed of these edges they sti
 > were checked by eye, so major errors are unlikely. The LLM-generated one-off helper scripts are archived in a separate
 > repo [here](https://git.yasec.de/yasec/yanartas-warp-bringup).
 
-![](images/adc_sampled_shape.png)
-![](images/gate_pulse_shape.png)
-![](images/mesh_stimulus_shape.png)
+#### Sampled Signal at the ADC
+
+The following plot shows the sampled signal at the ADC. In the case where the sampler is driven directly from an FPGA IO
+instead of through the redriver, we get a much cleaner signal. This is because the higher amplitude of the strobe lets
+the sampling gates work at much better efficiency, passing more of the input signal though, which results in a much
+larger amplitude at the ADC. Note the different vertical scale of the top and bottom plots.
+
+![Two plots, top labelled "direct FPGA IO" showing a smooth signal sampled to a stairstep-looking curve, bottom one
+labelled "with redriver" showing a similar curve but very noisy with no discernible
+stairsteps.](images/adc_sampled_shape.png)
+
+#### Shape of the Gate Pulse
+
+The following plot shows the shape of the strobe signal right at the sampling diodes. As we can see, the clip line does
+its job and we get a nice peak. However, we see some imperfections. First, the peak is much wider than it should be,
+indicating that the parasitics around the clip line add delay to the clip line. Second, we see risetime is only 250 ps
+in the best case, which means that the FPGA's IO slew rate limits us here. In the case with redriver, we see that we get
+really poor amplitude, which leads to the sampling gate barely turning on, and also results in poorer rise time due to
+parasitics. Finally, we see some ripple beyond the strobe itself, which indicates the signal is bouncing back and forth
+inside the clip line and nearby structures due to imperfect termination and impedance matching between structures.
+
+![Side-by-side plots of short positive and negative pulses, plots labelled "direct FPGA IO" and "with redriver". The
+direct case has 250 picosecond rise and fall time, and the redriver case has 400 to 450 picosecond rise and fall
+time.](images/gate_pulse_shape.png)
+
+#### Shape of the Stimulus Pulse at the Mesh
+
+Finally, the following plot shows the shape of the stimulus pulse at the mesh interface. It looks as expected given the
+measurements above, but with one additional imperfection: Risetime is fairly bad, which indicates that the switching
+stages cost us some bandwidth. A possible mitigation for that could be to place the couplers and an amplification stage
+behind the switches, but that would add a lot of chips and bom cost.
+
+![Two plots like in the previous picture, but showing edges, not pulses. Rise and fall times are 1000 to 1400
+picoseconds in both cases now.](images/mesh_stimulus_shape.png)
 
 ### Future Work
 
