@@ -1,0 +1,30 @@
+{
+ "name": "B2_D8CONNB",
+ "time_utc": "2026-12-07 12:48:12",
+ "note": "Edge at the mesh connector, connector open. C1: SAP5000D differential probe across J1 pin 3 (SEND_102P) and pin 2 (SEND_102N), port C of side 1, polarity as it fell. Trigger on C1 itself, rising through 0 V (passive probe not used; time axis relative to the edge). sc stim, zero bias 1560/1560, mux 1 c fz. Zoom on the rising edge, 2 ns/div.",
+ "scope": {
+  ":TIMebase:SCALe": "2.00E-09",
+  ":TIMebase:DELay": "6.00E-09",
+  ":ACQuire:SRATe": "2.00E+10",
+  ":ACQuire:MDEPth": "10M",
+  ":ACQuire:TYPE": "NORMal",
+  ":TRIGger:TYPE": "EDGE",
+  ":TRIGger:EDGE:SOURce": "C1",
+  ":TRIGger:EDGE:LEVel": "0.00E+00",
+  ":TRIGger:EDGE:SLOPe": "RISing",
+  ":CHANnel1:SCALe": "2.01E-01",
+  ":CHANnel1:OFFSet": "0.00E+00",
+  ":CHANnel1:PROBe": "1.00E+01",
+  ":CHANnel1:IMPedance": "FIFTy",
+  ":CHANnel1:COUPling": "DC",
+  ":CHANnel1:BWLimit": "FULL",
+  "C1 record": "400 of 400 points, dt 5e-11 s",
+  ":CHANnel4:SCALe": "5.00E-01",
+  ":CHANnel4:OFFSet": "-1.50E+00",
+  ":CHANnel4:PROBe": "1.00E+01",
+  ":CHANnel4:IMPedance": "ONEMeg",
+  ":CHANnel4:COUPling": "DC",
+  ":CHANnel4:BWLimit": "FULL",
+  "C4 record": "400 of 400 points, dt 5e-11 s"
+ }
+}

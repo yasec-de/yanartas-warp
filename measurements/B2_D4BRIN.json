@@ -1,0 +1,34 @@
+{
+ "name": "B2_D4BRIN",
+ "time_utc": "2026-12-07 12:33:06",
+ "note": "Stimulus at the bridge input. C1: SAP5000D differential probe across R9.1 (SPL_HS_1P) and R10.1 (SPL_HS_1N), polarity as it fell (see log). C4: 200 MHz passive probe on TP22/IOR7A (trigger). sc stim, bias 1510/1610, mux 2 x fz. Overview.",
+ "firmware": {
+  "sc": "board 2 (redriver bridged), design tdr18a: id=54 version=1 pll_lock=1\nctrl=21 (running, stimulus on) hpd=0 period=666 ns (1500 kHz)\nstrobe parked (no edges)\nbias a/k=1510/1610 mV  sel l1=1 l2=011 l3=11",
+  "adc": "vdda=3407 mV temp=265 dC\nch1 diff=9 lsb (3743 uV)  P=1180 mV N=1177 mV\nch2 diff=41 lsb (17051 uV)  P=1623 mV N=1607 mV"
+ },
+ "scope": {
+  ":TIMebase:SCALe": "1.00E-07",
+  ":TIMebase:DELay": "0.00E+00",
+  ":ACQuire:SRATe": "2.00E+10",
+  ":ACQuire:MDEPth": "10M",
+  ":ACQuire:TYPE": "NORMal",
+  ":TRIGger:TYPE": "EDGE",
+  ":TRIGger:EDGE:SOURce": "C4",
+  ":TRIGger:EDGE:LEVel": "9.00E-01",
+  ":TRIGger:EDGE:SLOPe": "RISing",
+  ":CHANnel1:SCALe": "1.00E-01",
+  ":CHANnel1:OFFSet": "0.00E+00",
+  ":CHANnel1:PROBe": "1.00E+01",
+  ":CHANnel1:IMPedance": "FIFTy",
+  ":CHANnel1:COUPling": "DC",
+  ":CHANnel1:BWLimit": "FULL",
+  "C1 record": "20000 of 20000 points, dt 5e-11 s",
+  ":CHANnel4:SCALe": "5.00E-01",
+  ":CHANnel4:OFFSet": "-1.50E+00",
+  ":CHANnel4:PROBe": "1.00E+01",
+  ":CHANnel4:IMPedance": "ONEMeg",
+  ":CHANnel4:COUPling": "DC",
+  ":CHANnel4:BWLimit": "FULL",
+  "C4 record": "20000 of 20000 points, dt 5e-11 s"
+ }
+}

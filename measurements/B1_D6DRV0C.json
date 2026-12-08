@@ -1,0 +1,30 @@
+{
+ "name": "B1_D6DRV0C",
+ "time_utc": "2026-12-07 13:21:46",
+ "note": "Bridge drive, zero bias 1650/1650. C1: SAP5000D differential probe across the cathode rail and the anode rail of the P bridge (right-hand pads of D1 or D2; same nets as R4.1 and R5.2), polarity as it fell. C4: 200 MHz passive probe on TP22/IOR7A (trigger). sc strobe (delay 0 0), mux 2 x fz, redriver on. Zoom at the second strobe pulse, 1 ns/div.",
+ "scope": {
+  ":TIMebase:SCALe": "1.00E-09",
+  ":TIMebase:DELay": "3.97E-07",
+  ":ACQuire:SRATe": "2.00E+10",
+  ":ACQuire:MDEPth": "10M",
+  ":ACQuire:TYPE": "NORMal",
+  ":TRIGger:TYPE": "EDGE",
+  ":TRIGger:EDGE:SOURce": "C4",
+  ":TRIGger:EDGE:LEVel": "6.00E-01",
+  ":TRIGger:EDGE:SLOPe": "RISing",
+  ":CHANnel1:SCALe": "2.01E-01",
+  ":CHANnel1:OFFSet": "0.00E+00",
+  ":CHANnel1:PROBe": "1.00E+01",
+  ":CHANnel1:IMPedance": "FIFTy",
+  ":CHANnel1:COUPling": "DC",
+  ":CHANnel1:BWLimit": "FULL",
+  "C1 record": "200 of 200 points, dt 5e-11 s",
+  ":CHANnel4:SCALe": "5.00E-01",
+  ":CHANnel4:OFFSet": "-1.50E+00",
+  ":CHANnel4:PROBe": "1.00E+01",
+  ":CHANnel4:IMPedance": "ONEMeg",
+  ":CHANnel4:COUPling": "DC",
+  ":CHANnel4:BWLimit": "FULL",
+  "C4 record": "200 of 200 points, dt 5e-11 s"
+ }
+}

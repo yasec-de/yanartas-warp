@@ -1,0 +1,34 @@
+{
+ "name": "B2_D5KICKC",
+ "time_utc": "2026-12-07 12:34:28",
+ "note": "Strobe kick-out at the bridge input. C1: SAP5000D differential probe across R9.1 (SPL_HS_1P) and R10.1 (SPL_HS_1N), polarity as it fell. C4: 200 MHz passive probe on TP22/IOR7A (trigger). sc strobe (delay 0 0), bias 1510/1610, mux 2 x fz. Zoom at the second strobe pulse, 2 ns/div.",
+ "firmware": {
+  "sc": "board 2 (redriver bridged), design tdr18a: id=54 version=1 pll_lock=1\nctrl=01 (running, stimulus off) hpd=0 period=666 ns (1500 kHz)\nstrobe delay bit=0 tap=0 = 0 ps after the stimulus edge, stim_tap=0\nbias a/k=1510/1610 mV  sel l1=1 l2=011 l3=11",
+  "adc": "vdda=3408 mV temp=264 dC\nch1 diff=36 lsb (14976 uV)  P=778 mV N=765 mV\nch2 diff=-40 lsb (-16640 uV)  P=1609 mV N=1627 mV"
+ },
+ "scope": {
+  ":TIMebase:SCALe": "2.00E-09",
+  ":TIMebase:DELay": "4.01E-07",
+  ":ACQuire:SRATe": "2.00E+10",
+  ":ACQuire:MDEPth": "10M",
+  ":ACQuire:TYPE": "NORMal",
+  ":TRIGger:TYPE": "EDGE",
+  ":TRIGger:EDGE:SOURce": "C4",
+  ":TRIGger:EDGE:LEVel": "9.00E-01",
+  ":TRIGger:EDGE:SLOPe": "RISing",
+  ":CHANnel1:SCALe": "1.00E-01",
+  ":CHANnel1:OFFSet": "0.00E+00",
+  ":CHANnel1:PROBe": "1.00E+01",
+  ":CHANnel1:IMPedance": "FIFTy",
+  ":CHANnel1:COUPling": "DC",
+  ":CHANnel1:BWLimit": "FULL",
+  "C1 record": "400 of 400 points, dt 5e-11 s",
+  ":CHANnel4:SCALe": "5.00E-01",
+  ":CHANnel4:OFFSet": "-1.50E+00",
+  ":CHANnel4:PROBe": "1.00E+01",
+  ":CHANnel4:IMPedance": "ONEMeg",
+  ":CHANnel4:COUPling": "DC",
+  ":CHANnel4:BWLimit": "FULL",
+  "C4 record": "400 of 400 points, dt 5e-11 s"
+ }
+}

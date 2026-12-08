@@ -168,6 +168,25 @@ It's meant to connect one port with four lanes to one of three ports with four l
 output of the previous stage, which is two send and two return lanes, to the connectors, which have six send and six
 return lanes each.
 
+### Characterization Results
+
+jaseg did bringup and characterization on the warp design. As part of that, they tuned the load impedance of the driver
+outputs to achieve maximum signal. Below are direct measurements of the stimulus and strobe signals. All measurements
+were taken on a Siglent `SDS7304A` 4 GHz oscilloscope. Single-ended measurements were taken using a Siglent `SAP2500`
+active probe, and differential measurements were taken using a Siglent `SAP5000D` active differential probe. Note that
+despite the high bandwidth of these probes, at the speed of these edges they still degrade rise time to an extent.
+
+> [!NOTE]
+> These measurements were of course taken by hand, but an LLM (Claude Fable 5.2) was used to run the probing session
+> mostly hands-free (holding a differential probe steady is hard enough). The LLM was given a list of probing points,
+> board CAD files, and network access to the oscilloscope, and instructed to run the data acquisition. All measurements
+> were checked by eye, so major errors are unlikely. The LLM-generated one-off helper scripts are archived in a separate
+> repo [here](https://git.yasec.de/yasec/yanartas-warp-bringup).
+
+![](images/adc_sampled_shape.png)
+![](images/gate_pulse_shape.png)
+![](images/mesh_stimulus_shape.png)
+
 ### Future Work
 
 The following points are TBD for the next stage of prototyping.

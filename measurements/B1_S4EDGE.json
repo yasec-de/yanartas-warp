@@ -1,0 +1,30 @@
+{
+ "name": "B1_S4EDGE",
+ "time_utc": "2026-12-07 11:55:46",
+ "note": "Sampled edge, live. C1: SAP2500 on R26.2 (SAMPLE_ADC1P), 200 MHz bandwidth limit. C4: 200 MHz passive probe on TP25 (trigger, start of each scan pass). Firmware: bias 1625/1675, sc both 121 0, then sc scan 121 (taps 0..127 of bit 121 = 315084..319192 ps, 200 us per step, 25.8 ms per pass), mux 2 x fz.",
+ "scope": {
+  ":TIMebase:SCALe": "5.00E-03",
+  ":TIMebase:DELay": "2.00E-02",
+  ":ACQuire:SRATe": "2.00E+10",
+  ":ACQuire:MDEPth": "1G",
+  ":ACQuire:TYPE": "NORMal",
+  ":TRIGger:TYPE": "EDGE",
+  ":TRIGger:EDGE:SOURce": "C4",
+  ":TRIGger:EDGE:LEVel": "1.50E+00",
+  ":TRIGger:EDGE:SLOPe": "RISing",
+  ":CHANnel1:SCALe": "2.00E-02",
+  ":CHANnel1:OFFSet": "-1.64E+00",
+  ":CHANnel1:PROBe": "1.00E+01",
+  ":CHANnel1:IMPedance": "FIFTy",
+  ":CHANnel1:COUPling": "DC",
+  ":CHANnel1:BWLimit": "200M",
+  "C1 record": "200000 of 1000000000 points, dt 2.5e-07 s",
+  ":CHANnel4:SCALe": "1.00E+00",
+  ":CHANnel4:OFFSet": "-1.50E+00",
+  ":CHANnel4:PROBe": "1.00E+01",
+  ":CHANnel4:IMPedance": "ONEMeg",
+  ":CHANnel4:COUPling": "DC",
+  ":CHANnel4:BWLimit": "FULL",
+  "C4 record": "200000 of 1000000000 points, dt 2.5e-07 s"
+ }
+}
