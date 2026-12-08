@@ -14,7 +14,8 @@ environmental sensors such as light and temperature sensors will be evaluated. T
 integrate both.
 
 > [!IMPORTANT]
-> This hardware is work in progress. As of late November, boards are on the way, and firmware does not exist yet.
+> This hardware is work in progress. As of December 2026, boards have been manufactured and tested, and a revision of
+> the design fixing found issues is underway. The found issues are listed at the bottom of this document.
 
 ## Theory of Operation
 
