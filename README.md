@@ -243,6 +243,9 @@ The following points are TBD for the next stage of prototyping.
   small enough that the part of it that goes into the sampling gates through the splitter doesn't forward-bias the
   sampling diodes. A safe level is in the order of 200 mV differential.
 
+* At critical points, the signal should be intercepted using Murata SWG connectors (MM8030-2610) to allow for easy 50R
+  impedance probing.
+
 ## License
 
 © 2026 Dr.-Ing. Jan Sebastian 'jaseg' Götte
